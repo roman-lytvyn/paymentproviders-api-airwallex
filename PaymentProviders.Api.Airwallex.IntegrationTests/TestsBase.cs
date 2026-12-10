@@ -47,7 +47,9 @@ public abstract class TestsBase
 	{
 		if (response.Error == null)
 			return $"{(int)response.StatusCode} (no error)";
-		return Regex.Replace($"{(int)response.StatusCode} {response.Error}", @"https?://\S+|[^\s@]+@[^\s@]+", "***");
+		var error = response.Error;
+		var text = string.Join(" ", new[] { error.Code, error.Source, error.Message }.Where(part => !string.IsNullOrEmpty(part)));
+		return Regex.Replace($"{(int)response.StatusCode} {text}", @"https?://\S+|[^\s@]+@[^\s@]+", "***");
 	}
 
 	/// <summary>For calls whose outcome depends on what the sandbox account has: carried out, or refused for a reason of its own.</summary>

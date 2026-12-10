@@ -15,6 +15,7 @@ public class BeneficiariesCreateRequest
     public string? Nickname { get; set; }
 
     /// <summary>The payer entity type that will be used for transfers being made to this beneficiary. This is required to accurately capture and validate appropriate data for compliance reasons. Defaults to <c>COMPANY</c>.</summary>
+    /// <seealso cref="PayerEntityType"/>
     [JsonProperty("payer_entity_type")]
     public string? PayerEntityType { get; set; }
 
