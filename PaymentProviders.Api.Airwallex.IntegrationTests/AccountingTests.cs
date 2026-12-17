@@ -27,7 +27,7 @@ public class AccountingTests : TestsBase
 		var created = Ok(await Client.TaxCodes.CreateAsync(new TaxCodesCreateRequest { RequestId = RequestId(), Value = Unique("vat"), RatePercent = "20", ValueLabel = "VAT 20%" }));
 		var id = created.Value!.Id!;
 
-		Assert.That(Ok(await Client.TaxCodes.GetAsync(id)).Value!.RatePercent, Is.Not.Null);
+		Assert.That(Ok(await WhenVisibleAsync(() => Client.TaxCodes.GetAsync(id))).Value!.RatePercent, Is.Not.Null);
 		Answered(await Client.TaxCodes.UpdateAsync(id, new TaxCodesUpdateRequest { Value = created.Value!.Value, RatePercent = "20", ValueLabel = "VAT twenty" }));
 	}
 
