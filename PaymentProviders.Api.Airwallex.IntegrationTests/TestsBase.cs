@@ -27,6 +27,18 @@ public abstract class TestsBase
 		return response;
 	}
 
+	/// <summary>Repeats a read that answers 404 while a just created resource is not yet visible, and returns the first other answer.</summary>
+	protected internal static async Task<T> WhenVisibleAsync<T>(Func<Task<T>> read) where T : AirwallexResponse
+	{
+		var response = await read();
+		for (var attempt = 0; attempt < 6 && response.StatusCode == HttpStatusCode.NotFound; attempt++)
+		{
+			await Task.Delay(TimeSpan.FromSeconds(3));
+			response = await read();
+		}
+		return response;
+	}
+
 	/// <summary>Fails the test unless Airwallex refused the call with one of these statuses.</summary>
 	protected internal static void Refused(AirwallexResponse response, params HttpStatusCode[] statuses)
 	{
