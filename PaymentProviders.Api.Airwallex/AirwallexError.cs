@@ -16,7 +16,4 @@ public class AirwallexError
 
 	/// <summary>Further information about the error, when Airwallex sent any.</summary>
 	public dynamic? Details { get; set; }
-
-	public override string ToString() => string.Join(" ",
-		new[] { Code, Source, Message }.Where(text => !string.IsNullOrEmpty(text)));
 }

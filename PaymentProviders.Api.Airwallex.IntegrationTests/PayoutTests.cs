@@ -8,7 +8,7 @@ public class PayoutTests : TestsBase
 	private static BeneficiariesCreateRequest Request() => new()
 	{
 		Nickname = Unique("payee"),
-		PayerEntityType = "COMPANY",
+		PayerEntityType = Models.PayerEntityType.Company,
 		TransferMethods = new List<string> { TransferMethods.Local },
 		Beneficiary = new BeneficiariesCreateRequestBeneficiary
 		{

@@ -57,7 +57,7 @@ public class RequestTests
 		Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
 		Assert.That(response.Error!.Code, Is.EqualTo("validation_error"));
 		Assert.That(response.Error.Source, Is.EqualTo("amount"));
-		Assert.That(response.Error.ToString(), Is.EqualTo("validation_error amount amount is required"));
+		Assert.That(response.Error.Message, Is.EqualTo("amount is required"));
 	}
 
 	[Test]
